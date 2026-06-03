@@ -8,7 +8,7 @@
 
 ### 核心配置
 - `CLAUDE.md` - 全局配置（用户画像、沟通规则、工作原则）
-- `settings.json` - 环境变量和插件配置
+- `settings.json` - 环境变量和插件配置（已脱敏）
 
 ### 记忆系统
 - `projects/C--Users-binlo/memory/` - 所有记忆文件（60+个）
@@ -18,25 +18,40 @@
   - 飞书同步数据
 
 ### 工具脚本
+- `scripts/restore.sh` - 从 GitHub 恢复配置
+- `scripts/restore-from-feishu.sh` - 从飞书恢复配置
 - `scripts/backup-to-feishu.sh` - 自动备份到飞书
-- `scripts/restore-from-feishu.sh` - 从飞书恢复备份
 
 ---
 
 ## 🚀 快速恢复
 
-### 方法一：使用恢复脚本
+### 方法一：从 GitHub 恢复（推荐）
 
 ```bash
-# 克隆仓库
+# 1. 克隆仓库
 git clone https://github.com/kuangketongxue/awesome-cc-skill-Collection.git
 cd awesome-cc-skill-Collection
 
-# 运行恢复脚本
+# 2. 运行恢复脚本
 bash scripts/restore.sh
+
+# 3. 配置环境变量
+cp claude-config/.env.example ~/.baoyu-skills/.env
+# 编辑 .env 文件，填入你的 API 凭证
 ```
 
-### 方法二：手动恢复
+### 方法二：从飞书恢复
+
+```bash
+# 1. 查看可用备份
+bash ~/.claude/restore-from-feishu.sh
+
+# 2. 恢复指定备份
+bash ~/.claude/restore-from-feishu.sh claude-backup-2026-06-03_15-29-14.tar.gz
+```
+
+### 方法三：手动恢复
 
 ```bash
 # 1. 复制配置文件
@@ -144,18 +159,23 @@ EOF
 ```
 awesome-cc-config/
 ├── README.md                          # 本文件
+├── .gitignore                         # 忽略敏感文件
 ├── claude-config/                     # Claude Code 配置
 │   ├── CLAUDE.md                      # 全局配置
-│   ├── settings.json                  # 环境变量
+│   ├── settings.json                  # 环境变量（已脱敏）
+│   ├── .env.example                   # 凭证模板
 │   └── projects/
 │       ├── CLAUDE.md                  # 项目配置
 │       └── C--Users-binlo/
 │           └── memory/                # 记忆文件（60+个）
 ├── scripts/                           # 工具脚本
-│   ├── backup-to-feishu.sh           # 备份到飞书
-│   └── restore-from-feishu.sh        # 从飞书恢复
-└── docs/                              # 文档
-    └── installation-guide.md          # 安装指南
+│   ├── restore.sh                     # 从 GitHub 恢复
+│   ├── restore-from-feishu.sh        # 从飞书恢复
+│   └── backup-to-feishu.sh           # 备份到飞书
+├── docs/                              # 文档
+│   └── DIRECTORY.md                   # 目录说明
+└── examples/                          # 示例
+    └── .env.example                   # 环境变量模板
 ```
 
 ---
@@ -168,18 +188,6 @@ awesome-cc-config/
 - **位置**：飞书云盘 `Claude-Code-Backups`
 - **保留**：最新10个备份
 - **内容**：CLAUDE.md、settings.json、memory/、sessions/
-
----
-
-## 📝 许可证
-
-MIT License
-
----
-
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request！
 
 ---
 
@@ -197,6 +205,18 @@ MIT License
 - `ZHIHU_ACCESS_SECRET` - 知乎 API Key
 - `WECHAT_APP_ID` - 微信公众号 AppID
 - `WECHAT_APP_SECRET` - 微信公众号 AppSecret
+
+---
+
+## 📝 许可证
+
+MIT License
+
+---
+
+## 🤝 贡献
+
+欢迎提交 Issue 和 Pull Request！
 
 ---
 
