@@ -1,7 +1,7 @@
 # CLAUDE.md — 用户级配置
 
 > 每次会话自动加载，放最核心的特质和规则
-> 最后更新：2026-06-03
+> 最后更新：2026-06-04
 
 ---
 
@@ -16,7 +16,7 @@
 ## 用户画像
 
 ### 基本信息
-- **当前角色**：高三学生，正在为清华大学努力
+- **当前角色**：高三学生（广州），正在为清华大学努力
 - **目标**：
   - 短期（3-6月）：高考逆袭清华、赚到第一个1万
   - 中期（1-2年）：大学学习应用数学、探索赚钱方式
@@ -93,7 +93,7 @@
 涉及领域问题先查 memory，不用通用知识回答专业问题
 
 ### 交付可评分
-每次交付建立1-10分标准，低于7分迭代优化
+每次交付建立0-100分标准，低于70分迭代优化
 
 ### Skill要拆解
 看到好 skill → 拆解结构/表达/雷区 → 积累创作能力
@@ -141,67 +141,20 @@
 
 ## 记忆结构
 
-```
-~/.claude/projects/C--Users-binlo/memory/
-├── MEMORY.md                    # 索引（自动加载）
-├── claude-login-backup.md       # 登录备份规则
-├── traits-workflow.md           # 工作流程
-├── project-xiaohongshu.md       # 小红书项目
-├── tools-installed.md           # 已安装工具
-├── feishu-trait-summary.md      # 用户特质
-├── feishu-experience.md         # 可复用经验
-├── feishu-personal-info.md      # 个人信息
-├── feishu-global-rules.md       # 全局规则
-└── ... (其他飞书同步文件)
-```
+记忆文件统一存放在 `~/.claude/projects/C--Users-binlo/memory/`，索引文件为 `MEMORY.md`（自动加载）。
 
 ---
 
 ## 已安装工具
 
-- **飞书 CLI**：v1.0.46 + 26个 Skills（已授权 ✅）
-- **GitHub CLI**：v2.93.0（已登录）
-- **Skills**：70+ 个
-- **每日备份**：凌晨3点自动备份到飞书
-
-### 搜索工具（不要用 WebSearch）
-- **Firecrawl Search**：主要搜索工具，替代 WebSearch
-  - 使用：`firecrawl search "关键词" -o .firecrawl/result.json --json`
-- **Zhihu Search**：知乎站内搜索 ✅ 已配置
-  - 使用：`python3 ~/.agents/skills/zhihu-search/scripts/zhihu-search.py '{"query":"问题","count":5}'`
-- **OpenCLI**：浏览器自动化搜索
-
-### 内容发布
-- **baoyu-post-to-wechat**：微信公众号发布（支持文章和图文）
-- **baoyu-wechat-summary**：微信公众号内容摘要
+详见 `memory/tools-installed.md`
 
 ---
 
 ## 备份与恢复
 
-### 自动备份
-- **频率**：每24小时（凌晨3:00）
-- **位置**：飞书云盘 `Claude-Code-Backups`
-- **保留**：最新10个备份
-- **内容**：CLAUDE.md、settings.json、memory/、sessions/
-
-### 恢复方法
-如果配置被删除，运行以下命令恢复：
-
-```bash
-# 查看可用备份
-bash ~/.claude/restore-from-feishu.sh
-
-# 恢复指定备份
-bash ~/.claude/restore-from-feishu.sh claude-backup-2026-06-03_15-29-14.tar.gz
-```
-
-恢复后重启 Claude Code 即可。
-
-### 备份文件夹
-- 飞书：https://my.feishu.cn/drive/folder/EbAzfmOUYl41g6dSRSDc2Az9nlf
-- 本地：`~/.claude/backups/feishu/`
+详见 `memory/claude-login-backup.md`
 
 ---
 
-**版本**：2.0（2026-06-03，从飞书同步更新）
+**版本**：2.1（2026-06-04，精简后）

@@ -3,7 +3,7 @@ name: claude-login-backup
 description: "If Claude Code prompts for login, restore from backup instead of re-authenticating"
 metadata: 
   node_type: memory
-  type: feedback
+  type: reference
   originSessionId: 96a059e4-ccd7-4308-9ff5-9c03e3ee2498
 ---
 

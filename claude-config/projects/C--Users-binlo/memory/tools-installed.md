@@ -1,9 +1,10 @@
 ---
 name: tools-installed
 description: 已安装的工具和Skills清单
-metadata:
+metadata: 
+  node_type: memory
   type: project
-  originSessionId: 66819837-0474-4085-8442-3b44d93e48f4
+  originSessionId: fe386c9f-b919-4479-99eb-351c962f19f4
 ---
 
 ## 已安装工具
@@ -16,26 +17,33 @@ metadata:
 | Lark CLI | 1.0.46 | ✅ 已安装 |
 | npm | - | ✅ 已安装 |
 
-### Skills（70+个）
+### Skills（65个）
 
-#### 飞书 Skills（26个）
-lark-approval, lark-apps, lark-attendance, lark-base, lark-calendar, lark-contact, lark-doc, lark-drive, lark-event, lark-im, lark-mail, lark-markdown, lark-minutes, lark-okr, lark-openapi-explorer, lark-shared, lark-sheets, lark-skill-maker, lark-slides, lark-task, lark-vc, lark-vc-agent, lark-whiteboard, lark-wiki, lark-workflow-meeting-summary, lark-workflow-standup-report
+| 分类 | 数量 | 新增 |
+|------|------|------|
+| 飞书 | 26 | - |
+| Baoyu | 21 | - |
+| OpenCLI | 5 | - |
+| Firecrawl | 4 | - |
+| 知乎搜索 | 1 | ✅ zhihu-search |
+| 自我改进 | 1 | ✅ self-improving-agent |
+| 浏览器自动化 | 1 | ✅ web-access |
+| 记忆压缩 | 1 | ⚠️ claude-mem（npm install 未完成） |
+| 其他 | 5 | +2 |
 
-#### Firecrawl Skills（14个）
-firecrawl, firecrawl-agent, firecrawl-build-interact, firecrawl-build-onboarding, firecrawl-build-scrape, firecrawl-build-search, firecrawl-crawl, firecrawl-download, firecrawl-interact, firecrawl-map, firecrawl-parse, firecrawl-scrape, firecrawl-search
+### 新增 API Keys
+| 服务 | Key 状态 |
+|------|----------|
+| 知乎开放平台 | ✅ 已配置（ZHIHU_ACCESS_SECRET） |
+| Firecrawl | ✅ 已配置（FIRECRAWL_API_KEY） |
 
-#### OpenCLI Skills（6个）
-opencli-adapter-author, opencli-autofix, opencli-browser, opencli-browser-sitemap, opencli-usage, smart-search
-
-#### Baoyu Skills（23个）
-baoyu-article-illustrator, baoyu-comic, baoyu-compress-image, baoyu-cover-image, baoyu-danger-gemini-web, baoyu-danger-x-to-markdown, baoyu-diagram, baoyu-electron-extract, baoyu-format-markdown, baoyu-image-cards, baoyu-image-gen, baoyu-imagine, baoyu-infographic, baoyu-markdown-to-html, baoyu-post-to-wechat, baoyu-post-to-weibo, baoyu-post-to-x, baoyu-slide-deck, baoyu-translate, baoyu-url-to-markdown, baoyu-wechat-summary, baoyu-xhs-images, baoyu-youtube-transcript
-
-#### 其他 Skills
-- neat-freak（代码清理）
-- guizang-ppt-skill（PPT生成）
-- zhihu-search（知乎搜索）
+### .learnings 目录
+- `LEARNINGS.md` — 经验记录（2条）
+- `ERRORS.md` — 错误记录
+- `FEATURE_REQUESTS.md` — 功能请求
 
 ---
 
 **安装时间**：2026-06-03
+**最后更新**：2026-06-04（新增 zhihu-search、self-improving-agent、web-access、claude-mem）
 **How to apply:** 涉及相关工具时参考此配置

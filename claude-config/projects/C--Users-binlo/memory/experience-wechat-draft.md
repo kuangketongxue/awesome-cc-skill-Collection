@@ -2,7 +2,7 @@
 name: experience-wechat-draft
 description: 微信公众号草稿箱发布成功经验（2026-06-03）
 metadata:
-  type: feedback
+  type: reference
   originSessionId: 66819837-0474-4085-8442-3b44d93e48f4
 ---
 

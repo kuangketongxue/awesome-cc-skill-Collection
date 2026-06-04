@@ -1,13 +1,61 @@
 ---
-name: feishu-个人经验interview-summary
-description: 从飞书同步的个人经验interview-summary
-metadata:
+name: feishu
+description: 需求文档、访谈记录、答辩收获合集
+metadata: 
+  node_type: memory
   type: reference
+  originSessionId: 87867860-7534-4a75-a1df-692d88e2b152
 ---
 
-# 个人经验interview-summary
+# 项目合集
 
-> 来源：飞书文档 BL2twSuFKisKDdk2P7ucv0Vkned
+> 合并自：feishu-requirements、feishu-notes-interview-summary-v2、feishu-答辩总收获
+> 合并时间：2026-06-04
+
+---
+
+# 需求文档
+
+> 来源：飞书文档 BsaldsJIgohObcxX9TRcrNuNn3c
+> 同步时间：2026-06-03
+
+## 已完成需求
+- [x] claude code可以控制codex的宠物
+- [x] codex接入自定义模型
+
+## 上海临港虚拟地址注册需求
+
+**时间**：2026-05-15
+**来源**：战友委托（闲鱼/私域）
+
+### 需求详情
+| 字段 | 内容 |
+|------|------|
+| 注册地 | 上海临港 |
+| 行业 | AI + 留学 |
+| 注册资本 | 18 万 |
+| 核心痛点 | 找不到靠谱的虚拟地址 |
+
+### 潜在变现方向
+1. **信息差中介**：整理供应商清单，收咨询费 200-1000 元/单
+2. **代办服务**：全程代跑，收费 3000-8000 元/单
+3. **内容引流**：写攻略发小红书+知乎+闲鱼
+
+### 待调研问题
+- [ ] 上海临港虚拟地址市场价多少？
+- [ ] 哪些园区/孵化器提供注册地址？
+- [ ] AI+ 留学行业是否有特殊资质要求？
+- [ ] 注册资本 18 万是否需要实缴？
+- [ ] 现有竞品服务商有哪些？
+
+## AI个体孵化
+（含图片资源，需在飞书中查看）
+
+---
+
+# notes-interview-summary v2
+
+> 来源：飞书文档 FOTKwwaeiioO8NkKOuvcbF2uncf
 
 ---
 
@@ -239,3 +287,65 @@ metadata:
 
 详见 `~/.claude/projects/C--Users-binlo/memory/project_life-goals.md`（已独立维护）
 
+---
+
+# 答辩总收获
+
+> 来源：飞书文档 G2hOdOdc6omJonxk7F7cjDP5n6e
+
+# 一.主内容：
+
+1. 做视频先定文稿再去找对应画面
+1. 每天练习剪视频
+1. 一进入这个团队打比赛，第一步时快速确定这个比赛的核心部分，然后选择一个去努力确认自己在其中的生态主导地位，抓住机会
+1. 在打比赛中提升自己，慢慢问题就会细化
+1. 每天早上声情并茂的情感洋溢的读文章，包装成艺人leader骨干
+1. 内容升维：公式化
+1. 分步倒推
+1. 团队尽可能小而精
+1. 会议纪要：得全员知道全部进度更好
+1. 论文课题：
+- 在论文中找现有研究成果
+- 找到自己喜欢的一点，顺下去
+- 做出一个产品来解决前面出现的问题
+
+# 二.其他：
+
+## 1.B站视频下载的工具：
+
+bilidown.exe
+
+## 2.清理磁盘工具：
+
+# 三.翻墙：
+
+## 1.必备：
+
+https://ikuuu.de/user##
+
+Clash.Verge_2.4.4_x64-setup.exe
+Clash.for.Windows.Setup.0.20.39.exe
+
+## 2.翻墙后必进网站：
+
+1. Google：https://www.google.com/
+2. YouTube：https://www.youtube.com/
+3. Facebook：https://www.facebook.com/
+4. WhatsApp：https://www.whatsapp.com/
+5. instagram：https://www.instagram.com/
+6. ChatGPT：https://chatgpt.com/
+7. 推特：https://x.com/
+8. 亚马逊：https://www.amazon.com/
+9. reddit：https://www.reddit.com/
+10. Netflix：https://www.netflix.com/jp-en/
+11. Gemini：https://gemini.google.com/app?hl=zh ; https://aistudio.google.com/prompts/new_chat
+12. claude：https://claude.ai/login
+13. perplexity：https://www.perplexity.ai/
+14. 欧易币安：https://www.binance.com ; https://web3.okx.com/zh-hans/learn
+15. tumblr：https://www.tumblr.com/
+16. telegram：https://telegram.org/
+17. spotify（音乐）：https://open.spotify.com/
+18. Google云盘：https://drive.google.com/drive/home
+19. pornhub：https://cn.pornhub.com/video/search
+20. 麻豆：https://91md.me/index.php/vod/type/id/21/page/2.html
+21. 爱壹帆：https://www.yfsp.tv/list

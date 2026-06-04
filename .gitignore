@@ -38,3 +38,6 @@ package-lock.json
 # 备份文件
 *.tar.gz
 *.zip
+
+# 真实凭证
+claude-config/.env

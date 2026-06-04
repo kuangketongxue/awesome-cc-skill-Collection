@@ -1,130 +1,130 @@
 #!/bin/bash
 # Claude Code 完整备份到飞书云盘
-# 备份所有重要内容，保留最近10个备份
+# 简化版：单次tar打包，避免合并导致卡死
 
 set -e
 
 BACKUP_DIR="/c/Users/binlo/.claude/backups/feishu"
-CLAUDE_DIR="/c/Users/binlo/.claude"
 FEISHU_FOLDER_TOKEN="EbAzfmOUYl41g6dSRSDc2Az9nlf"
 DATE=$(date +%Y-%m-%d_%H-%M-%S)
 BACKUP_NAME="claude-backup-$DATE"
 KEEP_COUNT=10
+MANIFEST="$BACKUP_DIR/backup-manifest.json"
 
-# 创建本地备份目录
 mkdir -p "$BACKUP_DIR"
 
 echo "=== Claude Code 完整备份 ==="
 echo "时间: $DATE"
+
+# === 第1步：打包 ===
+echo "[1/5] 打包..."
+
+# 用绝对路径直接打包，不做复制/合并
+tar -czf "$BACKUP_DIR/$BACKUP_NAME.tar.gz" \
+  -C "/c/Users/binlo" \
+  --exclude='.claude/backups' \
+  --exclude='.claude/.git' \
+  --exclude='node_modules' \
+  .claude/CLAUDE.md \
+  .claude/settings.json \
+  .claude/history.jsonl \
+  .claude/projects/ \
+  .claude/sessions/ \
+  .claude/skills/ \
+  .claude/plugins/ \
+  .claude/backup-to-feishu.sh \
+  .claude/restore-from-feishu.sh \
+  .learnings/ \
+  Desktop/wiki/topics/ \
+  Desktop/wiki/raw/ \
+  Desktop/wiki/前哨战/ \
+  Desktop/wiki/feishu-bases/ \
+  Desktop/wiki/SCHEMA.md \
+  Desktop/wiki/README.md \
+  Desktop/RECOVERY-GUIDE.md \
+  2>/dev/null
+
+BACKUP_SIZE=$(du -h "$BACKUP_DIR/$BACKUP_NAME.tar.gz" | cut -f1)
+FILE_COUNT=$(tar -tzf "$BACKUP_DIR/$BACKUP_NAME.tar.gz" 2>/dev/null | wc -l)
+echo "  -> $BACKUP_NAME.tar.gz ($BACKUP_SIZE, $FILE_COUNT files)"
+
+# === 第2步：上传 ===
 echo ""
-
-# === 第1步：创建备份目录结构 ===
-echo "[1/4] 创建备份目录结构..."
-mkdir -p "$BACKUP_DIR/$BACKUP_NAME"
-cd "$BACKUP_DIR/$BACKUP_NAME"
-
-# === 第2步：备份所有内容 ===
-echo "[2/4] 备份所有内容..."
-
-# 1. 核心配置文件
-echo "  - 备份核心配置..."
-cp "$CLAUDE_DIR/CLAUDE.md" . 2>/dev/null || true
-cp "$CLAUDE_DIR/settings.json" . 2>/dev/null || true
-cp "$CLAUDE_DIR/history.jsonl" . 2>/dev/null || true
-
-# 2. 项目目录（包含所有记忆文件）
-echo "  - 备份项目目录..."
-cp -r "$CLAUDE_DIR/projects" . 2>/dev/null || true
-
-# 3. 会话记录
-echo "  - 备份会话记录..."
-cp -r "$CLAUDE_DIR/sessions" . 2>/dev/null || true
-
-# 4. Skills 配置
-echo "  - 备份 Skills 配置..."
-cp -r "$CLAUDE_DIR/skills" . 2>/dev/null || true
-
-# 5. 插件配置
-echo "  - 备份插件配置..."
-cp -r "$CLAUDE_DIR/plugins" . 2>/dev/null || true
-
-# 6. 备份脚本本身
-echo "  - 备份脚本..."
-cp "$CLAUDE_DIR/backup-to-feishu.sh" . 2>/dev/null || true
-cp "$CLAUDE_DIR/restore-from-feishu.sh" . 2>/dev/null || true
-
-# 7. 其他重要文件
-echo "  - 备份其他文件..."
-cp "$CLAUDE_DIR/.last-cleanup" . 2>/dev/null || true
-
-# 统计备份内容
-echo ""
-echo "  备份内容统计:"
-echo "    - CLAUDE.md: $(wc -c < CLAUDE.md 2>/dev/null || echo 0) bytes"
-echo "    - settings.json: $(wc -c < settings.json 2>/dev/null || echo 0) bytes"
-echo "    - projects/: $(find projects -type f 2>/dev/null | wc -l) files"
-echo "    - sessions/: $(find sessions -type f 2>/dev/null | wc -l) files"
-echo "    - skills/: $(find skills -type f 2>/dev/null | wc -l) files"
-echo "    - plugins/: $(find plugins -type f 2>/dev/null | wc -l) files"
-
-# === 第3步：压缩 ===
-echo ""
-echo "[3/4] 压缩备份..."
-cd "$BACKUP_DIR"
-tar -czf "$BACKUP_NAME.tar.gz" "$BACKUP_NAME" 2>/dev/null
-BACKUP_SIZE=$(du -h "$BACKUP_NAME.tar.gz" | cut -f1)
-rm -rf "$BACKUP_NAME"
-echo "  -> $BACKUP_NAME.tar.gz ($BACKUP_SIZE)"
-
-# === 第4步：上传到飞书 ===
-echo ""
-echo "[4/4] 上传到飞书..."
+echo "[2/5] 上传到飞书..."
 cd "$BACKUP_DIR"
 UPLOAD_RESULT=$(lark-cli drive +upload \
   --file "./$BACKUP_NAME.tar.gz" \
   --folder-token "$FEISHU_FOLDER_TOKEN" \
   --format json 2>&1)
 
-if echo "$UPLOAD_RESULT" | grep -q '"ok":true'; then
-  echo "  -> 上传成功!"
+if echo "$UPLOAD_RESULT" | grep -qE '"ok":\s*true'; then
+  FILE_TOKEN=$(echo "$UPLOAD_RESULT" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('data',{}).get('file_token',''))" 2>/dev/null || echo "")
+  FEISHU_URL="https://my.feishu.cn/file/$FILE_TOKEN"
+  echo "  -> 成功: $FEISHU_URL"
 else
-  echo "  -> 上传失败: $UPLOAD_RESULT"
-  exit 1
+  echo "  -> 失败"
+  FEISHU_URL=""
+  FILE_TOKEN=""
 fi
 
-# === 第5步：清理旧备份 ===
+# === 第3步：清理本地 ===
 echo ""
-echo "[5/5] 清理旧备份 (保留 $KEEP_COUNT 个)..."
-
-# 清理本地旧备份
+echo "[3/5] 清理本地..."
 cd "$BACKUP_DIR"
-LOCAL_FILES=$(ls -t claude-backup-*.tar.gz 2>/dev/null | wc -l)
-if [ "$LOCAL_FILES" -gt "$KEEP_COUNT" ]; then
-  DELETE_COUNT=$((LOCAL_FILES - KEEP_COUNT))
+LOCAL_COUNT=$(ls -t claude-backup-*.tar.gz 2>/dev/null | wc -l)
+if [ "$LOCAL_COUNT" -gt "$KEEP_COUNT" ]; then
+  DELETE_COUNT=$((LOCAL_COUNT - KEEP_COUNT))
   ls -t claude-backup-*.tar.gz | tail -n "$DELETE_COUNT" | xargs -r rm -f
-  echo "  -> 本地删除 $DELETE_COUNT 个旧备份"
+  echo "  -> 删除 $DELETE_COUNT 个"
 fi
-LOCAL_REMAINING=$(ls claude-backup-*.tar.gz 2>/dev/null | wc -l)
-echo "  -> 本地保留 $LOCAL_REMAINING 个备份"
+echo "  -> 保留 $(ls claude-backup-*.tar.gz 2>/dev/null | wc -l) 个"
 
-# 清理飞书旧备份
-FEISHU_FILES=$(lark-cli drive +search --query "claude-backup" --folder-token "$FEISHU_FOLDER_TOKEN" --format json 2>&1)
-FILE_COUNT=$(echo "$FEISHU_FILES" | grep -c '"file_token"' || echo "0")
-
+# === 第4步：清理飞书 ===
+echo ""
+echo "[4/5] 清理飞书..."
+FEISHU_RESULT=$(lark-cli drive +search --query "claude-backup" --folder-tokens "$FEISHU_FOLDER_TOKEN" --format json 2>&1)
+FILE_COUNT=$(echo "$FEISHU_RESULT" | python3 -c "
+import json,sys
+try:
+    d=json.load(sys.stdin)
+    print(len(d['data']['results']) if d.get('ok') else 0)
+except: print(0)
+" 2>/dev/null)
 if [ "$FILE_COUNT" -gt "$KEEP_COUNT" ]; then
-  DELETE_COUNT=$((FILE_COUNT - KEEP_COUNT))
-  echo "  -> 飞书删除 $DELETE_COUNT 个旧备份"
-  echo "$FEISHU_FILES" | grep '"file_token"' | tail -n "$DELETE_COUNT" | while read -r line; do
-    TOKEN=$(echo "$line" | grep -o '"file_token":"[^"]*"' | cut -d'"' -f4)
-    if [ -n "$TOKEN" ]; then
-      lark-cli drive +delete --file-token "$TOKEN" --type file --format json 2>/dev/null || true
-    fi
-  done
+  echo "$FEISHU_RESULT" | python3 -c "
+import json,sys,subprocess
+d=json.load(sys.stdin)
+if d.get('ok'):
+    results = d['data']['results']
+    results.sort(key=lambda r: r.get('result_meta',{}).get('create_time_iso',''), reverse=True)
+    for r in results[$KEEP_COUNT:]:
+        token = r['result_meta'].get('file_token', r['result_meta'].get('token',''))
+        if token:
+            subprocess.run(['lark-cli','drive','+delete','--file-token',token,'--type','file','--yes','--format','json'], capture_output=True)
+" 2>/dev/null
+  echo "  -> 已清理"
+else
+  echo "  -> 无需清理 ($FILE_COUNT <= $KEEP_COUNT)"
 fi
+
+# === 第5步：更新 manifest ===
+echo ""
+echo "[5/5] 更新清单..."
+python3 -c "
+import json, os, datetime
+m_path = '$MANIFEST'
+m = {'backups': [], 'folder_url': 'https://my.feishu.cn/drive/folder/$FEISHU_FOLDER_TOKEN', 'last_backup': ''}
+if os.path.exists(m_path):
+    with open(m_path, 'r', encoding='utf-8') as f: m = json.load(f)
+names = [b['name'] for b in m['backups']]
+if '$BACKUP_NAME' not in names:
+    m['backups'].insert(0, {'name':'$BACKUP_NAME','size':'$BACKUP_SIZE','feishu_url':'$FEISHU_URL','file_token':'$FILE_TOKEN','created':datetime.datetime.now().isoformat()})
+m['backups'] = m['backups'][:$KEEP_COUNT]
+m['last_backup'] = '$BACKUP_NAME'
+with open(m_path, 'w', encoding='utf-8') as f: json.dump(m, f, indent=2, ensure_ascii=False)
+print(f'  -> {len(m[\"backups\"])} 个记录')
+"
 
 echo ""
-echo "=== 备份完成 ==="
-echo "本地: $BACKUP_DIR/$BACKUP_NAME.tar.gz"
-echo "飞书: https://my.feishu.cn/drive/folder/$FEISHU_FOLDER_TOKEN"
-echo "大小: $BACKUP_SIZE"
-echo "保留: $KEEP_COUNT 个备份"
+echo "=== 完成 ==="
+echo "$BACKUP_SIZE | $FILE_COUNT files | $FEISHU_URL"
