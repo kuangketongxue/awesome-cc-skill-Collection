@@ -1,5 +1,16 @@
 # Awesome Claude Code 配置备份
 
+<p align="center">
+  <a href="https://github.com/kuangketongxue/awesome-cc-skill-Collection/releases"><img src="https://img.shields.io/github/v/release/kuangketongxue/awesome-cc-skill-Collection?label=release&color=blue" alt="release"></a>
+  <a href="https://github.com/kuangketongxue/awesome-cc-skill-Collection/stargazers"><img src="https://img.shields.io/github/stars/kuangketongxue/awesome-cc-skill-Collection?style=flat&logo=github&color=yellow" alt="stars"></a>
+  <a href="https://github.com/kuangketongxue/awesome-cc-skill-Collection/forks"><img src="https://img.shields.io/github/forks/kuangketongxue/awesome-cc-skill-Collection?style=flat&logo=github" alt="forks"></a>
+  <a href="https://github.com/kuangketongxue/awesome-cc-skill-Collection/issues"><img src="https://img.shields.io/github/issues/kuangketongxue/awesome-cc-skill-Collection?style=flat&logo=github" alt="issues"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="license"></a>
+</p>
+
+<p align="center"><em>Claude Code config & skills collection</em></p>
+
+
 > Claude Code 配置的 GitHub 备份，用于跨设备恢复和配置分享
 
 ---
